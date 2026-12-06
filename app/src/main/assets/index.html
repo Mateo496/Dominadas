@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dominadas 7 → 12 · Full body</title>
+<title>Dominadas → 12 · Tren superior</title>
 <meta name="theme-color" content="#d9480f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#f5f3ef; --surface:#ffffff; --surface2:#eeebe5; --text:#1d1b18; --muted:#6b665e; --line:#e2ddd4;
-  --fuerza:#d9480f; --volumen:#1971c2; --escalera:#6741d9; --accesorios:#2b8a3e; --test:#c92a2a; --descanso:#9a948a; --fuera:#c9c4bb;
+  --fuerza:#d9480f; --volumen:#1971c2; --escalera:#6741d9; --accesorios:#2b8a3e; --empuje:#0b7285; --test:#c92a2a; --descanso:#9a948a; --fuera:#c9c4bb;
   --work:#d9480f; --rest:#0b7285; --hold:#6741d9; --done:#2b8a3e;
   --radius:16px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -23,7 +23,7 @@
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#131210; --surface:#1d1b18; --surface2:#292622; --text:#f2eee7; --muted:#a6a095; --line:#35312b;
-    --fuerza:#ff7f45; --volumen:#5aaef5; --escalera:#9f80ff; --accesorios:#5bd17a; --test:#ff6b6b; --descanso:#7d776d; --fuera:#3d3934;
+    --fuerza:#ff7f45; --volumen:#5aaef5; --escalera:#9f80ff; --accesorios:#5bd17a; --empuje:#3bc9db; --test:#ff6b6b; --descanso:#7d776d; --fuera:#3d3934;
     --work:#ff7f45; --rest:#3bc9db; --hold:#9f80ff; --done:#5bd17a;
   }
 }
@@ -176,6 +176,11 @@ details.rules li{margin:6px 0}
 .actions .full{grid-column:1 / -1}
 .btn.ispartial{background:color-mix(in srgb,var(--done) 18%,var(--surface2));border-color:var(--done)}
 @media (max-width:420px){.actions{grid-template-columns:1fr}}
+.hist{list-style:none;padding:0!important}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);margin:0!important}
+.hist li:last-child{border-bottom:0}
+.hist b{font-variant-numeric:tabular-nums}
+.hist small{color:var(--done);font-weight:700}
 .awake[data-st=tap]{background:var(--fuerza);color:#fff}
 .awake[data-st=off]{background:var(--surface2);color:var(--test)}
 </style>
@@ -183,7 +188,7 @@ details.rules li{margin:6px 0}
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1>Dominadas <span>7 → 12</span></h1>
+    <h1>Camino a las <span>12 dominadas</span></h1>
     <p id="heroSub"></p>
     <div class="awake" id="awake" aria-live="polite"></div>
     <div class="stats" id="stats"></div>
@@ -199,16 +204,22 @@ details.rules li{margin:6px 0}
 
   <main id="main"></main>
 
+  <details class="rules" id="hist">
+    <summary>Historial de tests</summary>
+    <ul class="hist" id="histList"></ul>
+  </details>
+
   <details class="rules">
-    <summary>Reglas clave y montaje de la barra</summary>
+    <summary>Cómo funciona el plan y reglas clave</summary>
     <ul>
-      <li><b>Las dominadas mandan:</b> si las piernas o el empuje te cansan tanto que fallas repeticiones de dominadas, recorta primero lo demás, nunca las dominadas.</li>
+      <li><b>Bloques de 4 semanas:</b> 3 semanas de construcción y 1 de descarga que termina con un test el viernes. Las series de dominadas de cada bloque se calculan con tu último test, así que el plan sube solo a medida que mejoras.</li>
+      <li><b>Semana tipo:</b> lunes fuerza, martes empuje A, miércoles volumen, jueves empuje B, viernes escaleras, sábado tracción ligera y domingo descanso. En la semana de descarga el jueves también es descanso.</li>
+      <li><b>Solo tren superior:</b> espalda, bíceps, hombros, pecho, tríceps, agarre y abdomen. Las sesiones duran como máximo unos 30 minutos.</li>
       <li><b>Técnica estricta siempre:</b> empiezas con los brazos totalmente extendidos, la barbilla pasa la barra y no hay balanceo ni impulso. Una repetición fea no cuenta.</li>
-      <li><b>No llegues al fallo:</b> termina cada serie sintiendo que te quedaban 1–2 repeticiones. En el circuito del viernes mantén un ritmo constante, sin sprint.</li>
-      <li><b>Agujetas:</b> las primeras dos semanas las búlgaras te dejarán las piernas adoloridas. Es normal. Si te cuesta demasiado, haz 2 series en lugar de 3 esa semana.</li>
-      <li><b>Cómo progresar:</b> si completas todo con buena técnica, avanzas. Si no, repite la semana.</li>
+      <li><b>No llegues al fallo</b> fuera de los tests: termina cada serie sintiendo que te quedaban 1–2 repeticiones.</li>
+      <li><b>Si un test no mejora,</b> el siguiente bloque repite números parecidos. Es normal: revisa sueño, comida y que no te saltes sesiones antes de cambiar nada.</li>
       <li><b>Barra a 2,30 m:</b> usa una silla para agarrarte y cuelga con los brazos extendidos antes de la primera repetición. No uses el salto para subir. Si los pies rozan el suelo, dobla las rodillas y cruza los tobillos.</li>
-      <li><b>Dolor articular</b> (no cansancio) en codo, hombro o rodilla: baja la carga o el volumen de ese ejercicio esa semana.</li>
+      <li><b>Dolor articular</b> (no cansancio) en codo, hombro o muñeca: baja el volumen de ese ejercicio esa semana. Si dura más de una semana, consulta.</li>
       <li><b>Descanso:</b> dormir 7–8 horas y comer suficiente proteína importa tanto como entrenar.</li>
     </ul>
   </details>
@@ -300,46 +311,21 @@ const Awake = (() => {
   return {enable};
 })();
 
-/* ===================== Datos del programa ===================== */
-const START = new Date(2026, 9, 26);          // lunes 26 de octubre de 2026
-const TOTAL = 70;                              // 10 semanas
-const TEST7 = 46, TEST10 = 65;                 // viernes semana 7 y miércoles semana 10
+/* ===================== Plan: 12 dominadas, solo tren superior ===================== */
+const START = new Date(2026, 11, 7);          // lunes 7 de diciembre de 2026
+const GOAL = 12;
+const DEFAULT_MAX = 8;                         // se usa solo hasta registrar el test inicial
 const DIAS = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 const DIAS_C = ['L','M','X','J','V','S','D'];
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const FOCUS = {1:'Base',2:'Base',3:'Base',4:'Intensificación',5:'Intensificación',6:'Intensificación',7:'Descarga y test',8:'Pico',9:'Pico',10:'Test final'};
-const TYPE_NAME = {fuerza:'A · Fuerza',volumen:'B · Volumen',escalera:'C · Escaleras',accesorios:'D · Ligero',test:'Test',descanso:'Descanso',fuera:'Fuera del plan'};
-const TYPE_SHORT = {fuerza:'A',volumen:'B',escalera:'C',accesorios:'D',test:'TEST'};
-const PH = w => w <= 3 ? 'base' : w <= 6 ? 'int' : w === 7 ? 'des' : w <= 9 ? 'pico' : 'fin';
-
-/* Dominadas: lunes (tempo), miércoles (volumen), viernes (escaleras) */
-const F = [null,
-  {s:5,r:3,t:'Subes normal y bajas en 4 s.',est:22},
-  {s:5,r:3,t:'Subes normal y bajas en 5 s.',est:25},
-  {s:6,r:3,t:'Subes normal y bajas en 5 s.',est:25},
-  {s:5,r:3,t:'Pausa de 2 s arriba y bajas en 5 s.',est:30},
-  {s:6,r:3,t:'Pausa de 2 s arriba y bajas en 5 s.',est:30},
-  {s:5,r:2,t:'Pausa de 3 s arriba, pausa de 2 s a mitad de la bajada y terminas de bajar en 6 s.',est:30},
-  {s:3,r:3,t:'Repeticiones normales y cómodas.',est:12},
-  {s:5,r:3,t:'Pausa de 2 s arriba y bajas en 5 s.',est:30},
-  {s:5,r:2,t:'Pausa de 3 s arriba, pausa de 2 s a mitad de la bajada y terminas de bajar en 6 s.',est:30},
-  {s:3,r:3,t:'Fáciles, sin pausas ni tempo lento.',est:12}
-];
-const V = {1:[6,4],2:[7,4],3:[6,5],4:[7,5],5:[6,6],6:[8,5],7:[4,4]};
-const L = {1:[[1,2,3],3],2:[[1,2,3],4],3:[[1,2,3,4],3],4:[[1,2,3,4],4],5:[[1,2,3,4,5],3],6:[[1,2,3,4,5],3]};
-
-/* Piernas y empuje por fase: [series, reps, nota] */
-const PIKE  = {base:[3,'6',''], int:[3,'8','Baja en 3 s.'], des:[2,'6',''], pico:[3,'8',''], fin:[2,'5','Fáciles.']};
-const BULG  = {base:[3,'8',''], int:[3,'10','Baja en 3 s.'], des:[2,'8',''], pico:[3,'10',''], fin:[2,'8','Suaves.']};
-const FLEX  = {base:[3,'10–12','Flexiones'], int:[3,'8–10','Flexiones diamante'], des:[2,'10','Flexiones'], pico:[3,'8–10','Flexiones diamante']};
-const RDL   = {base:[3,'8',''], int:[3,'10','Pausa de 1 s abajo.'], des:[2,'8',''], pico:[3,'10','']};
-const PUENTE= {base:[2,'12'], int:[3,'12'], des:[2,'10'], pico:[2,'12']};
-const CIRC  = {base:[40,20,3], int:[45,15,3], pico:[40,20,2]};   // [trabajo, pausa, vueltas]
+const TYPE_NAME = {fuerza:'Fuerza', volumen:'Volumen', escalera:'Escaleras', empuje:'Empuje', accesorios:'Tracción ligera', test:'Test', descanso:'Descanso', fuera:'Fuera del plan'};
+const TYPE_SHORT = {fuerza:'FUE', volumen:'VOL', escalera:'ESC', empuje:'EMP', accesorios:'LIG', test:'TEST'};
+const focusOf = wb => wb < 4 ? 'Construcción' : 'Descarga y test';
 
 /* ===================== Estado guardado ===================== */
-const STORE = 'dominadas-7-12-v1';
+const STORE = 'dominadas-12-v2';
 let state = {done:{}, tests:{}, voice:true};
-try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(state, s); } catch(e) {}
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(state, s); else { const o = JSON.parse(localStorage.getItem('dominadas-7-12-v1')); if (o && typeof o.voice === 'boolean') state.voice = o.voice; } } catch(e) {}
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e) {} }
 
 /* ===================== Utilidades ===================== */
@@ -354,133 +340,148 @@ function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; }
 function fmtClock(sec){ sec = Math.max(0, sec); const m = Math.floor(sec/60), s = sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
 function fmtRest(sec){ if (!sec) return ''; if (sec >= 60 && sec % 60 === 0) return sec/60+' min'; if (sec > 60) return Math.floor(sec/60)+' min '+(sec%60)+' s'; return sec+' s'; }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function testMax(){ const v = state.tests[dkey(addDays(START, TEST7))]; return v > 0 ? v : null; }
-function finalTest(){ const v = state.tests[dkey(addDays(START, TEST10))]; return v > 0 ? v : null; }
+function parseKey(k){ const [y, m, d] = k.split('-').map(Number); return new Date(y, m-1, d); }
+
+/* Tests registrados, en orden de fecha (solo desde el inicio del plan) */
+function testList(){ return Object.keys(state.tests).filter(k => k >= dkey(START) && state.tests[k] >= 0).sort().map(k => ({k, v:state.tests[k]})); }
+function bestTest(){ const l = testList(); return l.length ? Math.max(...l.map(t => t.v)) : null; }
+function lastTest(){ const l = testList(); return l.length ? l[l.length-1] : null; }
+function firstTest(){ const l = testList(); return l.length ? l[0] : null; }
+/* Máximo con el que se calcula una sesión: el último test ANTES de ese día */
+function maxFor(d){
+  const k = dkey(d), prev = testList().filter(t => t.k < k);
+  return prev.length ? {m: Math.max(1, prev[prev.length-1].v), from: prev[prev.length-1].k} : {m: DEFAULT_MAX, from: null};
+}
+function posOf(d){
+  const i = idxOf(d), week = Math.floor(i/7) + 1;
+  return {i, week, block: Math.floor((week-1)/4) + 1, wb: (week-1) % 4 + 1, dw: i % 7};
+}
 
 /* ===================== Sesiones ===================== */
-function warmup(pull, afterLast){
-  const a = [
-    {phase:'Calentamiento', pull:true, name:'Círculos de hombros y caderas', kind:'hold', sets:1, dur:60, after:10, note:'Movimientos amplios y suaves.'},
-    {phase:'Calentamiento', name:'Sentadillas lentas', kind:'reps', sets:1, reps:'10', after:10, est:30},
-    {phase:'Calentamiento', name:'Flexiones con manos en la silla', kind:'reps', sets:1, reps:'8', after:20, est:20},
-    {phase:'Calentamiento', pull:true, name:'Dominadas escapulares', kind:'reps', sets:2, reps:'5', rest:45, after: pull ? 45 : 60, est:20, note:'Colgado: solo bajas y subes los hombros, sin flexionar los codos.'}
-  ];
-  if (pull) a.push({phase:'Calentamiento', pull:true, name:'Dominadas fáciles', kind:'reps', sets:1, reps:'2–3', after: afterLast || 120, est:15, note:'Sin esfuerzo, solo para activar.'});
+function warmup(kind, afterLast){
+  const a = [{phase:'Calentamiento', pull:true, name:'Círculos de hombros y muñecas', kind:'hold', sets:1, dur:60, after:10, note:'Movimientos amplios y suaves.'}];
+  if (kind === 'push') {
+    a.push({phase:'Calentamiento', name:'Flexiones con manos en la silla', kind:'reps', sets:2, reps:'8', rest:30, after:45, est:20, note:'Suaves, solo para calentar.'});
+  } else {
+    a.push({phase:'Calentamiento', pull:true, name:'Dominadas escapulares', kind:'reps', sets:2, reps:'5', rest:40, after: kind === 'pull' ? 40 : 45, est:20, note:'Colgado: solo bajas y subes los hombros, sin flexionar los codos.'});
+    if (kind === 'pull') a.push({phase:'Calentamiento', pull:true, name:'Dominadas fáciles', kind:'reps', sets:1, reps:'2–3', after: afterLast || 90, est:15, note:'Sin esfuerzo, solo para activar.'});
+  }
   return a;
 }
-function hollow(sets){ return {phase:'Abdomen', name:'Hollow body', kind:'hold', sets:sets || 3, dur:30, rest:30, note:'Boca arriba, abdomen en “banana” y zona lumbar pegada al suelo.'}; }
-function adjustTxt(w){
-  if (w < 8) return '';
-  const m = testMax();
-  return m ? `Dominadas ajustadas a tu test de la semana 7 (${m} reps).` : 'Dominadas calculadas suponiendo 10 reps en el test de la semana 7. Registra tu resultado para ajustarlas.';
+function hollow(sets, dur){ return {phase:'Abdomen', name:'Hollow body', kind:'hold', sets:sets || 3, dur:dur || 30, rest:30, note:'Boca arriba, abdomen en “banana” y zona lumbar pegada al suelo.'}; }
+function plank(sets, dur){ return {phase:'Abdomen', name:'Plancha', kind:'hold', sets, dur, rest:30, note:'Codos bajo los hombros, cuerpo recto, glúteos apretados.'}; }
+function adjustTxt(mx){
+  return mx.from ? `Calculado con tu test del ${fmtDate(parseKey(mx.from))}: ${state.tests[mx.from]} dominadas.`
+                 : `Calculado con ${DEFAULT_MAX} dominadas porque aún no registras el test inicial. Regístralo para ajustarlo.`;
 }
+const cap2 = (v, max) => Math.min(max, v);
 
-/* Lunes A */
-function fuerzaS(w){
-  const p = PH(w), f = F[w], pk = PIKE[p], bg = BULG[p], light = (w === 7 || w === 10);
-  return {type:'fuerza', w,
-    title: w === 7 ? 'Descarga: fuerza + piernas' : w === 10 ? 'Activación' : 'Fuerza + hombros + piernas',
-    subtitle: w === 7 ? 'Semana suave para llegar fresco al test del viernes.' : w === 10 ? 'Suave, para llegar fresco al test del miércoles.' : 'Dominadas lentas alternadas con flexiones pike, y luego piernas.',
-    sum: `Dominadas ${f.s}×${f.r} + pike ${pk[0]}×${pk[1]} · búlgara ${bg[0]}×${bg[1]}`,
-    blocks:[...warmup(true),
-      {phase:'Bloque principal', pull:'first', kind:'superset', name:'Superserie alterna', gap:90, restRound:90, after:90,
-       desc:'Dominada → 90 s → pike → 90 s. Cuando ya no quedan pike, descansa 3 min entre series de dominadas.',
-       items:[
-        {name: light ? 'Dominadas' : 'Dominadas con tempo', sets:f.s, reps:String(f.r), note:f.t, est:f.est},
-        {name:'Flexiones pike', sets:pk[0], reps:pk[1], est:25, note:('Cadera arriba en “V” invertida; baja la cabeza hacia el suelo. '+pk[2]).trim()}]},
-      {phase:'Piernas', name:'Sentadilla búlgara', kind:'reps', side:true, sets:bg[0], reps:bg[1], rest:60, after:60, est:35, note:('Pie de atrás apoyado en la silla. '+bg[2]).trim()},
-      hollow(w === 10 ? 2 : 3)]};
+/* Lunes: fuerza (pocas reps, lentas) */
+function fuerzaS(p, mx){
+  const M = mx.m, wb = p.wb;
+  const r = Math.max(2, Math.min(5, Math.round(M * 0.35)));
+  const F = {1:{s:5, t:'Subes normal y bajas en 4 s.', est:22}, 2:{s:5, t:'Subes normal y bajas en 5 s.', est:25},
+             3:{s:5, t:'Pausa de 2 s arriba y bajas en 5 s.', est:30}, 4:{s:3, t:'Repeticiones normales y cómodas.', est:12}}[wb];
+  const blocks = [...warmup('pull'),
+    {phase:'Bloque principal', pull:true, name: wb === 4 ? 'Dominadas' : 'Dominadas con tempo', kind:'reps', sets:F.s, reps:String(r), rest:150, after:60, est:F.est, note:F.t}];
+  if (wb < 4) blocks.push({phase:'Bloque principal', pull:true, name:'Negativas lentas', kind:'reps', sets:2, reps:'2', rest:90, after:60, est:30,
+    note:'Súbete con la silla hasta la barbilla sobre la barra y baja en 8 s, controlando todo el recorrido.'});
+  blocks.push(hollow(wb === 4 ? 2 : 3));
+  return {type:'fuerza', ...p, adjust:adjustTxt(mx),
+    title: wb === 4 ? 'Fuerza · descarga' : 'Fuerza', subtitle: wb === 4 ? 'Semana suave para llegar fresco al test del viernes.' : 'Pocas repeticiones, lentas y controladas.',
+    sum:`Dominadas ${F.s}×${r}${wb < 4 ? ' + negativas 2×2' : ''} · hollow`, blocks};
 }
-/* Miércoles B */
-function volumenS(w){
-  const p = PH(w), m = testMax(), M = m || 10; let s, r;
-  if (w <= 7) [s, r] = V[w];
-  else if (w === 8) { s = 6; r = Math.max(3, Math.round(M*0.6)); }
-  else { s = 5; r = Math.max(3, Math.round(M*0.7)); }
-  const fx = FLEX[p], rd = RDL[p], pu = PUENTE[p], rod = p === 'des' ? 2 : 3;
-  return {type:'volumen', w, adjust:adjustTxt(w),
-    title: w === 7 ? 'Descarga: volumen' : 'Volumen + pecho + cadena posterior',
-    subtitle: 'Muchas series de dominadas por debajo de tu máximo, y luego empuje y cadena posterior.',
-    sum: `Dominadas ${s}×${r} · ${fx[2].toLowerCase()} + peso muerto a 1 pierna · puente · rodillas`,
-    blocks:[...warmup(true),
+/* Miércoles: volumen */
+function volumenS(p, mx){
+  const M = mx.m, wb = p.wb;
+  const r = Math.max(2, Math.round(M * (wb === 3 ? 0.6 : wb === 4 ? 0.4 : 0.5)));
+  const s = {1:6, 2:7, 3:6, 4:4}[wb];
+  return {type:'volumen', ...p, adjust:adjustTxt(mx),
+    title: wb === 4 ? 'Volumen · descarga' : 'Volumen', subtitle:'Muchas series por debajo de tu máximo.',
+    sum:`Dominadas ${s}×${r} · rodillas colgado`,
+    blocks:[...warmup('pull'),
       {phase:'Bloque principal', pull:true, name:'Dominadas', kind:'reps', sets:s, reps:String(r), rest:90, after:60, est:r*4+5, note:'Termina cada serie sintiendo que te quedaban 1–2 repeticiones.'},
-      {phase:'Pecho y cadena posterior', kind:'superset', name:'Superserie', gap:20, restRound:60, after:45,
-       desc:'Flexiones → 20 s → peso muerto (las dos piernas) → 60 s.',
-       items:[
-        {name:fx[2], sets:fx[0], reps:fx[1], est:35, note: fx[2] === 'Flexiones diamante' ? 'Manos juntas formando un rombo bajo el pecho.' : 'Cuerpo recto, pecho casi al suelo.'},
-        {name:'Peso muerto rumano a una pierna', sets:rd[0], reps:rd[1], side:true, est:30, note:('Sin peso, lento: cadera atrás y espalda recta. '+rd[2]).trim()}]},
-      {phase:'Pecho y cadena posterior', name:'Puente de glúteo a una pierna', kind:'reps', side:true, sets:pu[0], reps:pu[1], rest:30, after:45, est:30, note:'Aprieta el glúteo 1 s arriba.'},
-      {phase:'Abdomen', name:'Elevaciones de rodillas colgado', kind:'reps', sets:rod, reps:'10', rest:60, est:30, note:'Sin balanceo.'}]};
+      {phase:'Abdomen', name:'Elevaciones de rodillas colgado', kind:'reps', sets: wb === 4 ? 2 : 3, reps:'10', rest:60, est:30, note:'Sin balanceo. También trabaja el agarre.'}]};
 }
-/* Viernes C */
-function escaleraS(w){
-  const p = PH(w), m = testMax(), M = m || 10; let rungs, rounds;
-  if (w <= 6) [rungs, rounds] = L[w];
-  else { const top = Math.max(3, Math.floor(M/2)); if (w === 8) { rungs = range(1, top); rounds = 4; } else { rungs = range(2, top+1); rounds = 3; } }
-  const [work, pause, vueltas] = CIRC[p];
-  return {type:'escalera', w, adjust:adjustTxt(w),
-    title:'Escaleras + circuito', subtitle:'Muchas dominadas limpias y luego un circuito de cuerpo completo.',
-    sum: `Escalera ${rungs.join('-')} × ${rounds} · circuito ${vueltas} vueltas ${work}/${pause} s`,
-    blocks:[...warmup(true),
-      {phase:'Bloque principal', name:'Escalera de dominadas', kind:'ladder', rungs, rounds, restStep:30, restRound:120, after:90,
-       note:'Haz las reps del escalón, descansa 30 s y sube al siguiente. Al terminar la ronda, descansa 2 min.'},
-      {phase:'Circuito', name:'Circuito de cuerpo completo', kind:'circuit', rounds:vueltas, work, pause, restRound:60,
-       items:[
-        {name:'Sentadilla con salto', note:'Si te molestan las rodillas, sentadilla normal rápida.'},
-        {name:'Flexiones', note:'Ritmo constante. Puedes apoyar las rodillas al final.'},
-        {name:'Zancada hacia atrás', note:'Alterna piernas.'},
-        {name:'Escaladores', note:'Mountain climbers: rodillas al pecho, cadera baja.'}]}]};
+/* Viernes: escaleras */
+function escaleraS(p, mx){
+  const M = mx.m, wb = p.wb, top = Math.max(3, Math.min(5, Math.floor(M/2)));
+  /* Semana 2: una ronda más; si ya son 5 escalones, mismas rondas con descanso corto de 20 s */
+  const [rungs, rounds] = wb === 1 ? [range(1, top), 3] : wb === 2 ? [range(1, top), top <= 4 ? 4 : 3] : [range(2, top+1), 3];
+  const restStep = (wb === 2 && top > 4) ? 20 : 30;
+  return {type:'escalera', ...p, adjust:adjustTxt(mx),
+    title:'Escaleras', subtitle:'Muchas repeticiones limpias con descansos cortos.',
+    sum:`Escalera ${rungs.join('-')} × ${rounds} · plancha`,
+    blocks:[...warmup('pull'),
+      {phase:'Bloque principal', name:'Escalera de dominadas', kind:'ladder', rungs, rounds, restStep, restRound:120, after:60,
+       note:`Haz las reps del escalón, descansa ${restStep} s y sube al siguiente. Al terminar la ronda, descansa 2 min.`},
+      plank(3, 30)]};
 }
-/* Sábado D */
-function accesoriosS(w){
-  const s = PH(w) === 'des' ? 2 : 3;
-  return {type:'accesorios', w,
-    title: w === 7 ? 'Tracción ligera + empuje · suave' : 'Tracción ligera + empuje',
-    subtitle:'Sin dominadas completas ni piernas pesadas: agarre, escápulas, empuje y abdomen.',
-    sum:'Colgado, isométrico, escapulares, declinadas, Y-T-W, talones, plancha',
-    blocks:[...warmup(false),
-      {phase:'Tracción ligera', name:'Colgado pasivo', kind:'reps', sets:s, reps:'máx', rest:90, after:60, est:45, note:'Aguanta lo más posible. Objetivo: 60 s.'},
-      {phase:'Tracción ligera', name:'Isométrico arriba', kind:'hold', sets:s, dur:20, rest:60, after:60, note:'Barbilla sobre la barra. Súbete con la silla para empezar. Mínimo 15 s.'},
-      {phase:'Tracción ligera', name:'Dominadas escapulares', kind:'reps', sets:s, reps:'10', rest:60, after:60, est:25, note:'Solo bajas y subes los hombros, codos extendidos.'},
-      {phase:'Empuje', name:'Flexiones declinadas', kind:'reps', sets:s, reps:'8–12', rest:60, after:45, est:30, note:'Pies en la silla, cuerpo recto.'},
-      {phase:'Espalda alta', name:'Y-T-W boca abajo', kind:'reps', sets:s, reps:'8 c/letra', sayReps:'8 de cada letra', rest:45, after:30, est:60, note:'Levanta los brazos formando Y, luego T, luego W.'},
-      {phase:'Piernas', name:'Elevación de talones a una pierna', kind:'reps', side:true, sets:2, reps:'15', rest:30, after:30, est:30, note:'Sube y baja despacio.'},
-      {phase:'Abdomen', name:'Plancha', kind:'hold', sets:s, dur:40, rest:30, note:'Codos bajo los hombros, cuerpo recto.'}]};
+/* Martes y jueves: empuje (pecho, hombros, tríceps) + abdomen */
+function empujeS(p, which){
+  const wb = p.wb, L = Math.min(p.block, 4), up = (wb === 4 ? 0 : wb - 1) + 2 * (L - 1), sets = wb === 4 ? 2 : null;
+  if (which === 'A') {
+    return {type:'empuje', ...p, title: wb === 4 ? 'Empuje A · suave' : 'Empuje A: hombros y tríceps', subtitle:'Pike, declinadas y diamante. Sin dominadas: los brazos de tracción descansan.',
+      sum:`Pike ${sets || 4}×${cap2(6+up, 12)} · declinadas · diamante · hollow`,
+      blocks:[...warmup('push'),
+        {phase:'Empuje', name:'Flexiones pike', kind:'reps', sets: sets || 4, reps:String(cap2(6+up, 12)), rest:75, after:60, est:30, note:'Cadera arriba en “V” invertida; baja la cabeza hacia el suelo.'+(L >= 3 ? ' Pies en la silla si ya te quedan fáciles.' : '')},
+        {phase:'Empuje', name:'Flexiones declinadas', kind:'reps', sets: sets || 3, reps:String(cap2(8+up, 15)), rest:60, after:60, est:35, note:'Pies en la silla, cuerpo recto.'},
+        {phase:'Empuje', name:'Flexiones diamante', kind:'reps', sets: sets || 3, reps:String(cap2(6+up, 12)), rest:60, after:45, est:30, note:'Manos juntas formando un rombo bajo el pecho, codos pegados.'},
+        hollow(sets || 3, 30)]};
+  }
+  return {type:'empuje', ...p, title: wb === 4 ? 'Empuje B · suave' : 'Empuje B: pecho y espalda alta', subtitle:'Flexiones, pike con pausa, Y-T-W y plancha.',
+    sum:`Flexiones ${sets || 4}×${cap2(10+up, 20)} · pike con pausa · Y-T-W · plancha`,
+    blocks:[...warmup('push'),
+      {phase:'Empuje', name:'Flexiones', kind:'reps', sets: sets || 4, reps:String(cap2(10+up, 20)), rest:60, after:60, est:35, note:'Cuerpo recto, pecho casi al suelo, baja en 2 s.'},
+      {phase:'Empuje', name:'Flexiones pike con pausa', kind:'reps', sets: sets || 3, reps:String(cap2(5+up, 10)), rest:60, after:45, est:35, note:'Pausa de 2 s con la cabeza cerca del suelo.'},
+      {phase:'Espalda alta', name:'Y-T-W boca abajo', kind:'reps', sets: sets || 3, reps:'8 c/letra', sayReps:'8 de cada letra', rest:45, after:30, est:60, note:'Levanta los brazos formando Y, luego T, luego W. Aprieta las escápulas.'},
+      plank(sets || 3, cap2(30 + 5*(wb === 4 ? 0 : wb-1) + 10*(L-1), 60))]};
 }
-function testS(w){
-  const final = w === 10;
-  return {type:'test', w, test:true,
-    title: final ? 'Test final' : 'Test de máximo',
-    subtitle: final ? '¡El día de comprobar si llegaste a 12!' : 'Mide tu progreso. Hoy no hay circuito.',
+/* Sábado: tracción ligera (agarre, escápulas, isométricos) */
+function accesoriosS(p){
+  const s = p.wb === 4 ? 2 : 3;
+  return {type:'accesorios', ...p, title: p.wb === 4 ? 'Tracción ligera · suave' : 'Tracción ligera',
+    subtitle:'Sin dominadas completas: agarre, escápulas e isométricos.',
+    sum:'Colgado, isométricos arriba y a 90°, escapulares, Y-T-W',
+    blocks:[...warmup('light'),
+      {phase:'Tracción ligera', name:'Colgado pasivo', kind:'reps', sets:s, reps:'máx', rest:75, after:60, est:45, note:'Aguanta lo más posible. Objetivo: 60 s.'},
+      {phase:'Tracción ligera', name:'Isométrico arriba', kind:'hold', sets:s, dur:20, rest:60, after:60, note:'Barbilla sobre la barra. Súbete con la silla para empezar.'},
+      {phase:'Tracción ligera', name:'Isométrico a 90°', kind:'hold', sets:s, dur:15, rest:60, after:60, note:'Codos en ángulo recto. Es el punto donde más cuesta la dominada.'},
+      {phase:'Tracción ligera', name:'Dominadas escapulares', kind:'reps', sets:s, reps:'10', rest:45, after:45, est:25, note:'Solo bajas y subes los hombros, codos extendidos.'},
+      {phase:'Espalda alta', name:'Y-T-W boca abajo', kind:'reps', sets:2, reps:'8 c/letra', sayReps:'8 de cada letra', rest:45, est:60, note:'Levanta los brazos formando Y, luego T, luego W.'}]};
+}
+function testS(p, initial){
+  return {type:'test', ...p, test:true,
+    title: initial ? 'Test inicial' : 'Test de máximo',
+    subtitle: initial ? 'Mide tu punto de partida: con este número se calcula todo el primer bloque.' : 'Mide tu progreso: con este número se calcula el próximo bloque.',
     sum:'Máximo de repeticiones estrictas',
-    blocks:[...warmup(true, 180),
+    blocks:[...warmup('pull', 180),
       {phase:'Test', name:'Test de máximo', kind:'max', sets:1, note:'Desde brazos totalmente extendidos, barbilla sobre la barra, sin balanceo. Para cuando una repetición no salga limpia.'}]};
 }
-function descansoS(w, fin){
-  return {type:'descanso', w, title: fin ? 'Programa completado' : 'Descanso',
-    subtitle: fin ? 'Ya hiciste el test final. Descansa y celebra.' : 'Recuperación: aquí es donde te haces más fuerte.', sum: fin ? 'Fin del programa' : 'Descanso'};
+function descansoS(p, beforeTest){
+  return {type:'descanso', ...p, title:'Descanso',
+    subtitle: beforeTest ? 'Descansa para llegar fresco al test de mañana.' : 'Recuperación: aquí es donde te haces más fuerte.', sum:'Descanso'};
 }
 function getSession(d){
-  const i = idxOf(d);
-  if (i < 0 || i >= TOTAL) return {type:'fuera', title:'Fuera del programa', sum:''};
-  const w = Math.floor(i/7) + 1, dw = i % 7;
-  if (dw === 0) return fuerzaS(w);
-  if (dw === 2) return w === 10 ? testS(w) : volumenS(w);
-  if (dw === 4) return w === 7 ? testS(w) : w === 10 ? descansoS(w, true) : escaleraS(w);
-  if (dw === 5) return w === 10 ? descansoS(w, true) : accesoriosS(w);
-  return descansoS(w, w === 10 && dw > 2);
+  const p = posOf(d);
+  if (p.i < 0) return {type:'fuera', title:'Antes del plan', sum:''};
+  const mx = maxFor(d);
+  switch (p.dw) {
+    case 0: return p.i === 0 ? testS(p, true) : fuerzaS(p, mx);
+    case 1: return empujeS(p, 'A');
+    case 2: return volumenS(p, mx);
+    case 3: return p.wb === 4 ? descansoS(p, true) : empujeS(p, 'B');
+    case 4: return p.wb === 4 ? testS(p, false) : escaleraS(p, mx);
+    case 5: return accesoriosS(p);
+    default: return descansoS(p, false);
+  }
 }
 const isTraining = s => s.blocks && s.blocks.length;
+const hasPullMode = s => isTraining(s) && !s.test && s.type !== 'empuje';
 function modeName(s){ return s.type === 'accesorios' ? 'Solo tracción' : 'Solo dominadas'; }
-/* Versión "solo dominadas": calentamiento de tracción + bloques de dominadas (sin piernas, empuje, abdomen ni circuito) */
+/* Versión "solo dominadas": calentamiento de tracción + bloques de dominadas (sin abdomen) */
 function pullOnly(s){
-  const blocks = [];
-  s.blocks.forEach(b => {
-    if (b.kind === 'superset' && b.pull === 'first') {
-      const it = b.items[0];
-      blocks.push({phase:b.phase, name:it.name, kind:'reps', sets:it.sets, reps:it.reps, rest:b.gap + b.restRound, est:it.est, note:it.note});
-    } else if (b.pull === true || b.kind === 'max' || b.kind === 'ladder' || b.phase === 'Tracción ligera') blocks.push(b);
-  });
+  const blocks = s.blocks.filter(b => b.pull === true || b.kind === 'max' || b.kind === 'ladder' || b.phase === 'Tracción ligera');
   return Object.assign({}, s, {mode:'dom', modeName:modeName(s), blocks});
 }
 
@@ -570,36 +571,37 @@ function countEx(s){ return s.blocks.reduce((a, b) => a + (b.items ? b.items.len
 const main = document.getElementById('main');
 let view = 'dia';
 let today = new Date();
-let sel = (() => { const i = idxOf(today); if (i < 0) return new Date(START); if (i >= TOTAL) return addDays(START, TOTAL-1); return addDays(today, 0); })();
+let sel = idxOf(today) < 0 ? new Date(START) : addDays(today, 0);
 let monthCur = {y: sel.getFullYear(), m: sel.getMonth()};
 
-function trainingTotals(){
-  let total = 0, done = 0, partial = 0;
-  for (let i = 0; i < TOTAL; i++) { const d = addDays(START, i); if (isTraining(getSession(d))) { total++; const v = state.done[dkey(d)]; if (v) done++; if (v && v !== true) partial++; } }
-  return {total, done, partial};
-}
 function renderHeader(){
-  const i = idxOf(today);
+  const p = posOf(today), best = bestTest(), last = lastTest(), first = firstTest();
   let sub;
-  if (i < 0) { const n = -i; sub = `Full body · Empiezas el lunes 26 de octubre · ${n === 1 ? 'falta 1 día' : 'faltan '+n+' días'}`; }
-  else if (i >= TOTAL) sub = 'Programa terminado';
-  else { const w = Math.floor(i/7)+1; sub = `Full body · Semana ${w} de 10 · ${FOCUS[w]}`; }
+  if (p.i < 0) { const n = -p.i; sub = `Solo tren superior · Empiezas el lunes 7 de diciembre · ${n === 1 ? 'falta 1 día' : 'faltan '+n+' días'}`; }
+  else sub = `Solo tren superior · Bloque ${p.block} · Semana ${p.wb} de 4 · ${focusOf(p.wb)}`;
   document.getElementById('heroSub').textContent = sub;
-  const t7 = testMax(), tf = finalTest();
   document.getElementById('stats').innerHTML =
-    `<div class="stat"><b>7</b><small>Inicio</small></div>
-     <div class="stat"><b>${t7 || '—'}</b><small>Test sem. 7</small></div>
-     <div class="stat"><b>${tf || '—'}</b><small>Test final</small></div>
-     <div class="stat goal"><b>12</b><small>Meta</small></div>`;
-  const {total, done, partial} = trainingTotals();
-  document.getElementById('pbarFill').style.width = (done/total*100)+'%';
-  document.getElementById('pbarTxt').textContent = `${done} de ${total} sesiones completadas` + (partial ? ` · ${partial} solo dominadas` : '');
+    `<div class="stat"><b>${first ? first.v : '—'}</b><small>Test inicial</small></div>
+     <div class="stat"><b>${last ? last.v : '—'}</b><small>Último test</small></div>
+     <div class="stat"><b>${best != null ? best : '—'}</b><small>Récord</small></div>
+     <div class="stat goal"><b>${GOAL}</b><small>Meta</small></div>`;
+  const pct = best != null ? Math.min(100, best / GOAL * 100) : 0;
+  document.getElementById('pbarFill').style.width = pct + '%';
+  document.getElementById('pbarTxt').textContent =
+    best == null ? 'Registra el test inicial del lunes 7 de diciembre para calcular tu plan.' :
+    best >= GOAL ? `🏆 ¡Meta lograda! Récord: ${best} dominadas.` :
+    `Récord: ${best} de ${GOAL} · ${GOAL - best === 1 ? 'falta 1 dominada' : 'faltan ' + (GOAL - best) + ' dominadas'}`;
+  const l = testList(), hist = document.getElementById('histList');
+  hist.innerHTML = l.length ? l.map((t, j) => {
+    const prev = j ? l[j-1].v : null, diff = prev == null ? '' : t.v - prev;
+    return `<li><span>${cap(fmtDate(parseKey(t.k), true))}</span><b>${t.v}${diff === '' ? '' : ` <small>(${diff > 0 ? '+' : ''}${diff})</small>`}</b></li>`;
+  }).join('') : '<li class="muted">Aún no hay tests. El primero es el lunes 7 de diciembre.</li>';
 }
 function rxOf(b){
   if (b.kind === 'hold') return `${b.sets} × ${fmtRest(b.dur)}`;
   if (b.kind === 'ladder') return `${b.rungs.join('-')} × ${b.rounds} rondas`;
   if (b.kind === 'max') return '1 serie al máximo';
-  return `${b.sets} × ${b.reps}${b.side ? ' por pierna' : ''}`;
+  return `${b.sets} × ${b.reps}${b.side ? ' por lado' : ''}`;
 }
 function restOf(b){
   if (b.kind === 'ladder') return `desc. ${b.restStep} s / ${fmtRest(b.restRound)}`;
@@ -612,7 +614,7 @@ function rowHtml(name, note, rx, rest){
 }
 function actionsHtml(s, done){
   const t = timeInfo(s);
-  if (s.test) return `<button class="btn primary full" data-act="start" data-mode="full">▶ Empezar test<small>⏱ ${t.lo}–${t.hi} min</small></button>
+  if (!hasPullMode(s)) return `<button class="btn primary full" data-act="start" data-mode="full">▶ ${s.test ? 'Empezar test' : 'Empezar rutina'}<small>⏱ ${t.lo}–${t.hi} min</small></button>
     <button class="btn full ${done ? 'isdone' : ''}" data-act="toggle">${done ? '✓ Hecho' : 'Marcar como hecho'}</button>`;
   const d = timeInfo(pullOnly(s));
   return `<button class="btn primary" data-act="start" data-mode="full">▶ Rutina completa<small>⏱ ${t.lo}–${t.hi} min</small></button>
@@ -623,16 +625,16 @@ function renderDay(){
   const s = getSession(sel), i = idxOf(sel), k = dkey(sel);
   const isToday = sameDay(sel, today);
   let h = '';
-  if (idxOf(today) < 0 && i === 0) h += `<div class="banner">Hoy es ${fmtDate(today, true)}. Esta es tu primera sesión.</div>`;
+  if (idxOf(today) < 0 && i === 0) h += `<div class="banner">Hoy es ${fmtDate(today, true)}. Esta es tu primera sesión: el test inicial.</div>`;
   h += `<div class="nav"><button data-nav="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Día anterior">‹</button>
-        <div class="nav-t"><b>${cap(fmtDate(sel, true))}</b><small>Semana ${s.w} de 10 · ${FOCUS[s.w]}${isToday ? ' · Hoy' : ''}</small></div>
-        <button data-nav="1" ${i >= TOTAL-1 ? 'disabled' : ''} aria-label="Día siguiente">›</button></div>`;
+        <div class="nav-t"><b>${cap(fmtDate(sel, true))}</b><small>Bloque ${s.block} · Semana ${s.wb} de 4 · ${focusOf(s.wb)}${isToday ? ' · Hoy' : ''}</small></div>
+        <button data-nav="1" aria-label="Día siguiente">›</button></div>`;
   const c = `var(--${s.type})`;
   if (!isTraining(s)) {
     h += `<article class="card" style="--c:${c}"><span class="badge">${TYPE_NAME[s.type]}</span>
-      <div class="rest-ico">${s.title === 'Programa completado' ? '🏆' : '🌙'}</div>
+      <div class="rest-ico">🌙</div>
       <h2>${s.title}</h2><p class="muted">${s.subtitle}</p>
-      ${s.title === 'Programa completado' ? '' : `<ul class="tips"><li>Puedes caminar o hacer estiramientos suaves.</li><li>Nada de dominadas ni piernas: el cuerpo se recupera hoy.</li><li>Duerme bien y come proteína.</li></ul>`}
+      <ul class="tips"><li>Puedes caminar o hacer estiramientos suaves.</li><li>Nada de dominadas ni flexiones: el cuerpo se recupera hoy.</li><li>Duerme bien y come proteína.</li></ul>
     </article>`;
     main.innerHTML = h; return;
   }
@@ -646,23 +648,15 @@ function renderDay(){
   let phase = '';
   s.blocks.forEach(b => {
     if (b.phase !== phase) { phase = b.phase; h += `<h3>${phase}</h3>`; }
-    if (b.kind === 'superset') {
-      h += `<div class="group"><div class="gtitle">${esc(b.name)}</div><span class="gdesc">${esc(b.desc)}</span>`;
-      b.items.forEach(it => h += rowHtml(it.name, it.note, `${it.sets} × ${it.reps}${it.side ? ' por pierna' : ''}`, ''));
-      h += `</div>`;
-    } else if (b.kind === 'circuit') {
-      h += `<div class="group"><div class="gtitle">${esc(b.name)}</div><span class="gdesc">${b.rounds} vueltas · ${b.work} s de trabajo / ${b.pause} s de pausa · 1 min entre vueltas</span>`;
-      b.items.forEach(it => h += rowHtml(it.name, it.note, `${b.work} s`, ''));
-      h += `</div>`;
-    } else h += rowHtml(b.name, b.note, rxOf(b), restOf(b));
+    h += rowHtml(b.name, b.note, rxOf(b), restOf(b));
   });
   h += `</div>
     <div class="actions">${actionsHtml(s, done)}</div>`;
   if (s.test) {
-    const v = state.tests[k] || '';
+    const v = state.tests[k] ?? '', best = bestTest();
     h += `<div class="testbox"><label>Resultado: <input type="number" inputmode="numeric" min="0" max="60" id="testIn" value="${v}"> dominadas
       <button class="btn" data-act="saveTest">Guardar</button></label>
-      <p class="muted" style="margin:8px 0 0;font-size:14px">${s.w === 7 ? 'Este resultado ajusta automáticamente las dominadas de las semanas 8 y 9.' : 'Empezaste con 7. La meta es 12.'}</p></div>`;
+      <p class="muted" style="margin:8px 0 0;font-size:14px">Con este número se calculan las series del próximo bloque.${best != null ? ` Récord: ${best} · Meta: ${GOAL}.` : ` Meta: ${GOAL}.`}</p></div>`;
   }
   h += `</article>`;
   main.innerHTML = h;
@@ -673,12 +667,11 @@ function weekTotal(mon){
   return fmtMin(lo)+' – '+fmtMin(hi);
 }
 function renderWeek(){
-  const i = Math.min(Math.max(idxOf(sel), 0), TOTAL-1);
-  const w = Math.floor(i/7)+1, mon = addDays(START, (w-1)*7), sun = addDays(mon, 6);
+  const i = Math.max(idxOf(sel), 0), w = Math.floor(i/7)+1, mon = addDays(START, (w-1)*7), sun = addDays(mon, 6), p = posOf(mon);
   let h = `<div class="nav"><button data-wnav="-1" ${w <= 1 ? 'disabled' : ''} aria-label="Semana anterior">‹</button>
-    <div class="nav-t"><b>Semana ${w} de 10</b><small>${mon.getDate()} ${MESES[mon.getMonth()].slice(0,3)} – ${sun.getDate()} ${MESES[sun.getMonth()].slice(0,3)}</small></div>
-    <button data-wnav="1" ${w >= 10 ? 'disabled' : ''} aria-label="Semana siguiente">›</button></div>
-    <p class="wfocus">Fase: <b>${FOCUS[w]}</b> · Tiempo total ≈ <b>${weekTotal(mon)}</b></p><div class="wlist">`;
+    <div class="nav-t"><b>Semana ${w} · Bloque ${p.block}</b><small>${mon.getDate()} ${MESES[mon.getMonth()].slice(0,3)} – ${sun.getDate()} ${MESES[sun.getMonth()].slice(0,3)}</small></div>
+    <button data-wnav="1" aria-label="Semana siguiente">›</button></div>
+    <p class="wfocus">Semana ${p.wb} de 4 del bloque: <b>${focusOf(p.wb)}</b> · Tiempo total ≈ <b>${weekTotal(mon)}</b></p><div class="wlist">`;
   for (let d = 0; d < 7; d++) {
     const day = addDays(mon, d), s = getSession(day), k = dkey(day), train = isTraining(s);
     h += `<button class="wrow ${sameDay(day, today) ? 'today' : ''}" data-date="${k}" style="--c:var(--${s.type})">
@@ -692,18 +685,18 @@ function renderWeek(){
 function renderMonth(){
   const {y, m} = monthCur;
   const first = new Date(y, m, 1), days = new Date(y, m+1, 0).getDate(), off = dowMon(first);
-  const atMin = (y === 2026 && m <= 9), atMax = (y >= 2027);
+  const atMin = (y < START.getFullYear()) || (y === START.getFullYear() && m <= START.getMonth());
   let h = `<div class="nav"><button data-mnav="-1" ${atMin ? 'disabled' : ''} aria-label="Mes anterior">‹</button>
-    <div class="nav-t"><b>${cap(MESES[m])} ${y}</b><small>Letra de la sesión · minutos estimados</small></div>
-    <button data-mnav="1" ${atMax ? 'disabled' : ''} aria-label="Mes siguiente">›</button></div><div class="grid">`;
+    <div class="nav-t"><b>${cap(MESES[m])} ${y}</b><small>Toca un día para ver su sesión</small></div>
+    <button data-mnav="1" aria-label="Mes siguiente">›</button></div><div class="grid">`;
   DIAS_C.forEach(d => h += `<div class="gh">${d}</div>`);
   for (let b = 0; b < off; b++) h += `<div class="cell blank"></div>`;
   for (let n = 1; n <= days; n++) {
     const d = new Date(y, m, n), s = getSession(d), k = dkey(d), lbl = TYPE_SHORT[s.type];
     h += `<button class="cell ${s.type} ${sameDay(d, today) ? 'today' : ''}" ${s.type === 'fuera' ? 'disabled' : `data-date="${k}"`} style="--c:var(--${s.type})">
-      <span class="n">${n}</span>${state.done[k] ? `<span class="dk">${state.done[k] === true ? '✓' : '½'}</span>` : ''}${lbl ? `<span class="l">${lbl} · ${estimateMin(s)}′</span>` : ''}</button>`;
+      <span class="n">${n}</span>${state.done[k] ? `<span class="dk">${state.done[k] === true ? '✓' : '½'}</span>` : ''}${lbl ? `<span class="l">${lbl}</span>` : ''}</button>`;
   }
-  h += `</div><div class="legend">${['fuerza','volumen','escalera','accesorios','test'].map(t => `<span style="--c:var(--${t})">${TYPE_NAME[t]}</span>`).join('')}<span style="--c:var(--done)">✓ Hecho</span><span style="--c:var(--done)">½ Solo dominadas</span></div>`;
+  h += `</div><div class="legend">${['fuerza','volumen','escalera','empuje','accesorios','test'].map(t => `<span style="--c:var(--${t})">${TYPE_NAME[t]}</span>`).join('')}<span style="--c:var(--done)">✓ Hecho</span><span style="--c:var(--done)">½ Solo dominadas</span></div>`;
   main.innerHTML = h;
 }
 function render(){
@@ -712,7 +705,6 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   if (view === 'dia') renderDay(); else if (view === 'semana') renderWeek(); else renderMonth();
 }
-function parseKey(k){ const [y, m, d] = k.split('-').map(Number); return new Date(y, m-1, d); }
 
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -722,8 +714,8 @@ document.querySelector('.tabs').addEventListener('click', e => {
 });
 main.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.nav) { sel = addDays(sel, +t.dataset.nav); render(); }
-  else if (t.dataset.wnav) { sel = addDays(sel, 7 * +t.dataset.wnav); const i = idxOf(sel); if (i < 0) sel = new Date(START); if (i >= TOTAL) sel = addDays(START, TOTAL-1); render(); }
+  if (t.dataset.nav) { sel = addDays(sel, +t.dataset.nav); if (idxOf(sel) < 0) sel = new Date(START); render(); }
+  else if (t.dataset.wnav) { sel = addDays(sel, 7 * +t.dataset.wnav); if (idxOf(sel) < 0) sel = new Date(START); render(); }
   else if (t.dataset.mnav) { let m = monthCur.m + (+t.dataset.mnav), y = monthCur.y; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } monthCur = {y, m}; render(); }
   else if (t.dataset.date) { sel = parseKey(t.dataset.date); view = 'dia'; render(); window.scrollTo({top:0, behavior:'smooth'}); }
   else if (t.dataset.act === 'toggle') { const k = dkey(sel); if (state.done[k]) delete state.done[k]; else state.done[k] = true; save(); render(); }
@@ -837,7 +829,7 @@ function renderTimer(){
     $('tDone').innerHTML = `<div class="big-ck">✓</div><h2>¡Sesión completada!</h2>
       <p class="muted">${T.sess.mode === 'dom' ? T.sess.modeName : T.sess.title} · ${mins} min (estimado: ${timeInfo(T.sess).lo}–${timeInfo(T.sess).hi} min)</p>
       ${T.sess.test ? `<div class="testbox" style="width:100%"><label style="justify-content:center">¿Cuántas hiciste? <input type="number" inputmode="numeric" min="0" max="60" id="tTestIn" value="${state.tests[k] || ''}"></label>
-        <p class="muted" style="margin:8px 0 0;font-size:14px">Inicio: 7 · Meta: 12</p></div>` : ''}
+        <p class="muted" style="margin:8px 0 0;font-size:14px">${bestTest() != null ? `Récord: ${bestTest()} · ` : ''}Meta: ${GOAL}</p></div>` : ''}
       <button class="btn primary" id="tFinish" style="--c:var(--done);width:100%">${T.sess.test ? 'Guardar y cerrar' : 'Cerrar'}</button>`;
     $('tProg').style.width = '100%';
     $('tCount').textContent = 'Sesión terminada';
